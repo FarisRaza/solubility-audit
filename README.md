@@ -119,9 +119,8 @@ python scripts/verify_results.py
 
 The independent [verifier](scripts/verify_results.py) reconstructs identities and similarity groups, checks the fold schedule, and recomputes the saved metrics and primary interval without importing the training or scoring modules. [Verification output](results/verification.json) records hashes and limits. The public source package contains the frozen splits and aggregate results. The runner creates `data/raw/`, `results/private/` and the HTML locally, keeping source measurements and compound-level records out of the public repository.
 
-## Sources and assistance
+## Sources
 
 - [Delaney, 2004](https://doi.org/10.1021/ci034243x) describes the ESOL solubility task. [DeepChem](https://github.com/deepchem/deepchem/blob/108af2176a5f876c2df1df922baadb02d647c826/datasets/delaney-processed.csv) supplies the exact processed file used here.
 - [Wu et al., MoleculeNet](https://arxiv.org/abs/1703.00564) and [Yang et al., learned molecular representations](https://arxiv.org/abs/1904.01561) provide background on molecular benchmarks and representation choices.
 - [Cawley and Talbot](https://jmlr.org/papers/v11/cawley10a.html) discuss bias from model selection. [Angelopoulos and Bates](https://arxiv.org/abs/2107.07511) explain conformal prediction and its assumptions.
-- **AI assistance.** Faris Raza selected the research question about complexity and generalization. OpenAI Codex helped design the comparison, generated the implementation and tests, ran the experiments, checked the outputs, and drafted the documentation, demonstration and presentation. All empirical scores come from the saved runs on the cited measurements.

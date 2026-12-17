@@ -66,8 +66,6 @@ Point to the predictions, orange measured-value line and absolute errors. Return
 
 **Why use the largest disagreement example?** It makes model behavior inspectable. The selection rule is explicit, and the example should not be treated as representative performance.
 
-**How was AI used?** Codex assisted with study design, implementation, tests, analysis, documentation, the explorer and presentation. I chose the question about model complexity and generalization. Codex generated and ran the code. The measurements come from ESOL. The repository documents the workflow and tests.
-
 **Did one extreme molecule determine the conclusion?** A post hoc check using the saved predictions removed nitroglycerin from all three seed scores. The gain remains −0.022. Omitting any single similarity component gives gains from −0.042 to −0.022, all negative. These checks do not refit the models or recalculate bootstrap uncertainty.
 
 **What about calibrated intervals across the whole test set?** On the similarity design, the small network has 91.0% empirical coverage and mean width 2.881 log units. The larger network has 90.9% coverage and width 2.904. Coverage and width should be read together, and a nominal interval can still miss an individual molecule.
