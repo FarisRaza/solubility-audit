@@ -1,0 +1,31 @@
+{
+  "gain": -0.035753765769266255,
+  "ci_low": -0.0833600535020543,
+  "ci_high": 0.004216716348542872,
+  "n_components": 442,
+  "n_molecules": 1117,
+  "repeats": 2000,
+  "seed": 2026,
+  "comparison": "mlp_small minus mlp_large",
+  "design": "similarity",
+  "metric": "RMSE in log10 mol/L",
+  "primary_gain": -0.035753765769266255,
+  "ci_95": [
+    -0.0833600535020543,
+    0.004216716348542872
+  ],
+  "favorable_fold_count": 1,
+  "total_folds": 5,
+  "useful_gain_threshold": 0.05,
+  "reaches_useful_gain": false,
+  "interval_excludes_zero_favorably": false,
+  "convincing_improvement": false,
+  "significance_decision": "criterion_not_met",
+  "decision_is_statistical_significance_test": false,
+  "decision_rule": "gain >= 0.05, 95% paired component-bootstrap lower bound > 0, and >=4/5 favorable folds",
+  "bootstrap_estimand": "Mean over matched seeds of paired molecule-weighted pooled-OOF RMSE differences",
+  "bootstrap_method": "Percentile interval; numerically sorted whole similarity components; shared draws across seeds and models",
+  "uncertainty_scope": "Descriptive conditional on fitted predictions; no refitting uncertainty; overlapping training folds are not independent replications",
+  "largest_component_dropped_in_sensitivity": "4",
+  "largest_component_size": 198
+}

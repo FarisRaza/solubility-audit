@@ -1,0 +1,294 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-17T07:15:39.122929+00:00",
+  "verifier_sha256": "3ad65d18b2d6ed6db422dff70d2e6112ea76228dd1705702fb401e252653966f",
+  "inputs": {
+    "raw": {
+      "relative_path": "data/raw/delaney-processed.csv",
+      "sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+      "bytes": 96699
+    },
+    "assignments": {
+      "relative_path": "protocol/candidate_folds.csv",
+      "sha256": "ffa7b6a1906f9ba2cda35979738e8e30950f079bf15b0fa65e37ef0d332bd84d",
+      "bytes": 17911
+    },
+    "fold_provenance": {
+      "relative_path": "protocol/fold_provenance.json",
+      "sha256": "bfdfb5a7cc2ff917604262f1e7ecc3d5f02d1654d6688f616253411387253246",
+      "bytes": 261
+    },
+    "predictions": {
+      "relative_path": "results/private/predictions.csv",
+      "sha256": "405a4f5459e33537afabfb0da382cfb734bacab716c75a2fbc5b8f53478a60d8",
+      "bytes": 12876164
+    },
+    "fits": {
+      "relative_path": "results/fits.csv",
+      "sha256": "feee5616c9788c1a7cf65ddc9e951cd721d3efe00c66670bfcff046ee2d14f92",
+      "bytes": 54480
+    },
+    "summary": {
+      "relative_path": "results/summary.csv",
+      "sha256": "4fed268a828bab44562f27dffa0c50c8772871ca20278523feff8f8a68209607",
+      "bytes": 4212
+    },
+    "primary": {
+      "relative_path": "results/primary.json",
+      "sha256": "202808fa46047bb1af347ad2c3fbd35ac29654843ec2a0798622ec06e926992f",
+      "bytes": 1287
+    }
+  },
+  "checks": [
+    "Pinned raw data, canonical targets, connectivity/scaffold/component groups and frozen assignments",
+    "315-fit grid, 70,371 predictions, identities, targets, train/cal/test counts, nearest-training similarity",
+    "All per-fit RMSE/MAE/coverage/width; interval centering; mean-baseline predictions and conformal quantile",
+    "All 60 real model/design/seed OOF sets and 24 pooled-then-seed-averaged summaries",
+    "Primary gain, 2,000 paired-component bootstrap endpoints, favorable-fold count and operational decision"
+  ],
+  "warnings": [],
+  "primary": {
+    "comparison": "mlp_small RMSE minus mlp_large RMSE; positive favors larger model",
+    "design": "similarity",
+    "point_estimate": -0.035753765769266255,
+    "paired_component_bootstrap": {
+      "draws": 2000,
+      "rng_seed": 2026,
+      "groups": 442,
+      "largest_group_molecules": 198,
+      "largest_group_fraction": 0.17726051924798567,
+      "percentile_interval_95": [
+        -0.0833600535020543,
+        0.004216716348543085
+      ],
+      "definition": "Resample whole components with replacement, pool squared errors per seed, compute RMSE difference per seed, then average seed differences"
+    },
+    "per_seed": [
+      {
+        "seed": 11,
+        "small_rmse": 0.8298876135682999,
+        "large_rmse": 0.8943818649439138,
+        "difference": -0.06449425137561393,
+        "mae_difference": -0.029121548982492085
+      },
+      {
+        "seed": 22,
+        "small_rmse": 0.8439313978890944,
+        "large_rmse": 0.8845004297224544,
+        "difference": -0.040569031833359914,
+        "mae_difference": -0.002937180409783302
+      },
+      {
+        "seed": 33,
+        "small_rmse": 0.8217420014716443,
+        "large_rmse": 0.8239400155704693,
+        "difference": -0.0021980140988249186,
+        "mae_difference": 0.006928553426465589
+      }
+    ],
+    "per_fold": [
+      {
+        "fold": 0,
+        "difference_mean_over_seeds": -0.1024094553444389
+      },
+      {
+        "fold": 1,
+        "difference_mean_over_seeds": -0.030357050337459168
+      },
+      {
+        "fold": 2,
+        "difference_mean_over_seeds": -0.025776542047446505
+      },
+      {
+        "fold": 3,
+        "difference_mean_over_seeds": 0.010423512548139743
+      },
+      {
+        "fold": 4,
+        "difference_mean_over_seeds": -0.034219153063882235
+      }
+    ],
+    "positive_folds": 1,
+    "practical_threshold": 0.05,
+    "decision_rule_met": false,
+    "limitation": "Descriptive interval conditional on these fitted predictions. Overlapping training folds and one dataset limit inference."
+  },
+  "shuffled_label_diagnostic": {
+    "per_seed": [
+      {
+        "seed": 11,
+        "rmse": 3.0278176187867767,
+        "mae": 2.3407039995478187,
+        "coverage": 0.8854073410922113,
+        "width": 10.077474394850631
+      },
+      {
+        "seed": 22,
+        "rmse": 3.2158701582870464,
+        "mae": 2.4826161310629122,
+        "coverage": 0.9131602506714414,
+        "width": 10.60740811406246
+      },
+      {
+        "seed": 33,
+        "rmse": 2.9316514688660713,
+        "mae": 2.241952393298654,
+        "coverage": 0.9158460161145927,
+        "width": 10.425290881649094
+      }
+    ],
+    "mean_shuffled_rmse": 3.0584464153132984,
+    "mean_real_large_rmse": 0.8676074367456125,
+    "shuffled_minus_real_rmse": 2.190838978567686,
+    "interpretation": "A diagnostic, not a hard pass/fail rule. Saved outputs cannot prove how labels were shuffled."
+  },
+  "canonical_molecules": 1117,
+  "fit_rows_checked": 315,
+  "predictions_checked": 70371,
+  "summary_rows_checked": 24,
+  "oof_sets_checked": 60,
+  "split_checks": [
+    {
+      "design": "random",
+      "fold": 0,
+      "calibration_fold": 2,
+      "n_train": 670,
+      "n_cal": 223,
+      "n_test": 224,
+      "max_training_similarity": 1.0
+    },
+    {
+      "design": "random",
+      "fold": 1,
+      "calibration_fold": 3,
+      "n_train": 670,
+      "n_cal": 223,
+      "n_test": 224,
+      "max_training_similarity": 1.0
+    },
+    {
+      "design": "random",
+      "fold": 2,
+      "calibration_fold": 1,
+      "n_train": 670,
+      "n_cal": 224,
+      "n_test": 223,
+      "max_training_similarity": 1.0
+    },
+    {
+      "design": "random",
+      "fold": 3,
+      "calibration_fold": 4,
+      "n_train": 671,
+      "n_cal": 223,
+      "n_test": 223,
+      "max_training_similarity": 1.0
+    },
+    {
+      "design": "random",
+      "fold": 4,
+      "calibration_fold": 0,
+      "n_train": 670,
+      "n_cal": 224,
+      "n_test": 223,
+      "max_training_similarity": 1.0
+    },
+    {
+      "design": "scaffold",
+      "fold": 0,
+      "calibration_fold": 2,
+      "n_train": 618,
+      "n_cal": 183,
+      "n_test": 316,
+      "max_training_similarity": 0.53125
+    },
+    {
+      "design": "scaffold",
+      "fold": 1,
+      "calibration_fold": 3,
+      "n_train": 681,
+      "n_cal": 183,
+      "n_test": 253,
+      "max_training_similarity": 0.8275862068965517
+    },
+    {
+      "design": "scaffold",
+      "fold": 2,
+      "calibration_fold": 1,
+      "n_train": 681,
+      "n_cal": 253,
+      "n_test": 183,
+      "max_training_similarity": 1.0
+    },
+    {
+      "design": "scaffold",
+      "fold": 3,
+      "calibration_fold": 4,
+      "n_train": 752,
+      "n_cal": 182,
+      "n_test": 183,
+      "max_training_similarity": 1.0
+    },
+    {
+      "design": "scaffold",
+      "fold": 4,
+      "calibration_fold": 0,
+      "n_train": 619,
+      "n_cal": 316,
+      "n_test": 182,
+      "max_training_similarity": 1.0
+    },
+    {
+      "design": "similarity",
+      "fold": 0,
+      "calibration_fold": 2,
+      "n_train": 670,
+      "n_cal": 223,
+      "n_test": 224,
+      "max_training_similarity": 0.4864864864864865
+    },
+    {
+      "design": "similarity",
+      "fold": 1,
+      "calibration_fold": 3,
+      "n_train": 670,
+      "n_cal": 223,
+      "n_test": 224,
+      "max_training_similarity": 0.4909090909090909
+    },
+    {
+      "design": "similarity",
+      "fold": 2,
+      "calibration_fold": 1,
+      "n_train": 670,
+      "n_cal": 224,
+      "n_test": 223,
+      "max_training_similarity": 0.4897959183673469
+    },
+    {
+      "design": "similarity",
+      "fold": 3,
+      "calibration_fold": 4,
+      "n_train": 671,
+      "n_cal": 223,
+      "n_test": 223,
+      "max_training_similarity": 0.4897959183673469
+    },
+    {
+      "design": "similarity",
+      "fold": 4,
+      "calibration_fold": 0,
+      "n_train": 670,
+      "n_cal": 224,
+      "n_test": 223,
+      "max_training_similarity": 0.4927536231884058
+    }
+  ],
+  "independent_rdkit_version": "2025.09.3",
+  "limitations": [
+    "No model training, artifact loading, or mutation of scientific inputs.",
+    "Checks consistency with the frozen assignments; cannot prove actual training used only those rows.",
+    "Runtime/model-size fields receive plausibility checks, not independent timing or serialization.",
+    "Non-mean calibration scores are not saved, so their quantiles cannot be independently reconstructed here."
+  ]
+}

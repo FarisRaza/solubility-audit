@@ -1,0 +1,320 @@
+<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'unsafe-inline'; style-src 'unsafe-inline'; img-src data: blob:">
+<title>Solubility Audit | Faris Raza</title>
+<style>
+:root{--ink:#142c3d;--soft:#4e6474;--muted:#71828d;--teal:#006d68;--blue:#5845a5;--line:#d8e1e3;--paper:#f3f6f5;--sand:#ffda96;--orange:#9a3d12;--a:#007a72;--b:#6852ba}
+*{box-sizing:border-box}
+body{margin:0;color:var(--ink);background:var(--paper);font:16px/1.48 Arial,Helvetica,sans-serif;font-variant-numeric:tabular-nums}
+.wrap{max-width:1410px;margin:auto;padding:0 clamp(18px,4vw,62px)}
+header{background:var(--ink);color:white}
+.top{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:24px 0}
+.kicker{font-size:12px;font-weight:bold;letter-spacing:.115em;text-transform:uppercase;color:#a4e2d8}
+h1{font-family:Georgia,serif;font-weight:normal;font-size:clamp(32px,3vw,47px);line-height:1.12;letter-spacing:-.02em;margin:8px 0 0}
+h2,h3,p{margin:0}h2{font-size:21px;line-height:1.3;letter-spacing:-.02em}
+button,input,select{font:inherit;border:1px solid #b6c5ca;background:white;color:var(--ink);border-radius:6px;padding:9px 12px;max-width:100%}
+button,select,summary{cursor:pointer}
+button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #d99227;outline-offset:2px}
+button{font-weight:bold}button:hover{filter:brightness(.95)}
+#demo{background:var(--sand);border:none;padding:15px 21px;white-space:nowrap}
+label,.tag{display:block;font-size:13px;font-weight:bold;letter-spacing:.02em;color:var(--soft)}
+select,input{width:100%;margin-top:6px;display:block;font-size:16px;font-weight:normal;letter-spacing:0}
+.controls{display:grid;grid-template-columns:1.15fr 1.3fr 1.3fr .65fr;gap:20px;margin:22px 0 12px}
+.a{color:var(--a)}.b{color:var(--b)}
+.explanation{font-size:14px;color:var(--soft);margin-bottom:18px}
+#seedNote{display:block;margin-top:4px}
+.grid{display:grid;grid-template-columns:1.22fr 1fr;gap:20px;align-items:stretch}
+section,article{background:white;border:1px solid var(--line);padding:clamp(17px,2vw,27px);border-radius:12px;min-width:0}
+article{border-top:4px solid var(--teal)}
+.flex{display:flex;align-items:center;justify-content:space-between;gap:15px}
+.subtle{font-size:14px;color:var(--soft)}
+#caseTitle{overflow-wrap:anywhere;font-size:clamp(21px,2vw,27px);max-width:100%;margin:5px 0}
+#caseType{color:var(--teal);text-transform:uppercase;font-weight:bold;letter-spacing:.08em;font-size:12px}
+.details{display:grid;grid-template-columns:minmax(0,1fr) 29%;align-items:center;gap:10px;margin-top:7px;min-height:76px}
+#mol{width:100%;max-height:106px;object-fit:contain}
+#interval{margin:8px 0 4px}
+svg{display:block;width:100%;height:auto;overflow:visible}svg text{font-family:Arial,sans-serif}
+#scatter{max-width:500px;margin:6px auto;cursor:crosshair}
+.dot{cursor:pointer}.dot:hover{fill:#c96519;opacity:1;stroke:#142c3d}
+#interval text{font-size:15px}
+#verdict{font-size:16px;color:var(--ink);margin:11px 0}
+#warning{font-weight:bold;color:var(--orange);font-size:14px;margin:6px 0}
+#structure{overflow-wrap:anywhere;font:12px/1.4 ui-monospace,monospace;color:var(--soft);margin-top:12px}
+.measure{border-bottom:1px solid var(--line);padding-bottom:9px;margin-top:4px;display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline}
+.measure strong{font-size:22px}
+#search{width:39%;font-size:14px;margin:0;padding:8px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td,th{text-align:right;padding:10px 9px;border-bottom:1px solid var(--line);white-space:nowrap}
+td:first-child,th:first-child{text-align:left;padding-left:5px}
+th{font-weight:normal;color:var(--soft);font-size:13px}td:first-child{font-weight:bold}
+.hscroll{overflow-x:auto}
+.trA{background:#ebf7f4}.trB{background:#f2effb}
+#pair td,#pair th{padding:8px 5px}
+#pair{font-size:14px}
+#pair td:first-child{white-space:normal}
+#rankings{margin-top:20px}
+#rankings table{margin-top:16px}
+.bar{display:inline-block;vertical-align:middle;width:clamp(50px,13vw,180px);margin:0 12px 2px 0;text-align:left}
+.bar i{display:block;height:9px;background:#8294a0;border-radius:2px}.trA i{background:var(--a)}.trB i{background:var(--b)}
+#seedDetail{margin-top:8px}
+#support{margin-top:9px}
+details{border-top:1px solid #ccd8da;margin-top:22px;padding:16px 0}
+summary{font-size:16px;font-weight:bold}details p{max-width:980px;font-size:15px;color:var(--soft);margin-top:12px}
+footer{padding:3px 0 32px;color:var(--soft);font-size:13px}
+@media(min-width:1001px) and (max-height:870px){.top{padding:14px 0}.controls{margin:10px 0 6px}.explanation{margin-bottom:10px}section,article{padding:14px 18px}#interval{max-width:440px;margin:0 auto}.details{min-height:58px;margin-top:0}#mol{max-height:72px}.measure{padding-bottom:5px}#pair td,#pair th{padding:5px}#verdict{margin:5px 0}#structure{margin-top:6px}#scatter{max-width:430px}}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.controls{grid-template-columns:1fr 1fr}.top{flex-wrap:wrap}#interval{max-width:700px}#scatter{max-width:475px}}
+@media(max-width:580px){.top{gap:16px}.controls{grid-template-columns:1fr 1fr;gap:12px 9px}select{padding:8px 3px;font-size:14px}.flex{flex-wrap:wrap;gap:8px}#search{width:100%}#pair{min-width:415px}.measure strong{font-size:18px}h2{font-size:19px}#interval text{font-size:19px}}
+</style></head>
+<body>
+<header><div class="wrap"><div class="top">
+<div><div class="kicker">Solubility Audit &nbsp; / &nbsp; Faris Raza</div><h1>Do larger models generalize better?</h1></div>
+<button id="demo" type="button" title="Find the largest prediction gap for the two neural networks, similarity split, seed 11">Show disagreement</button>
+</div></div></header>
+<main class="wrap">
+<noscript>Open this file in a browser that allows JavaScript to explore the saved test predictions.</noscript>
+<div class="controls">
+<label>Test design<select id="design">
+<option value="similarity">Dissimilar molecules</option><option value="random">Random groups</option><option value="scaffold">Whole scaffolds</option>
+</select></label>
+<label class="a">Model A<select id="first"></select></label>
+<label class="b">Model B<select id="second"></select></label>
+<label>Fit seed<select id="seed"><option>11</option><option>22</option><option>33</option></select></label>
+</div>
+<p class="explanation"><span id="description"></span> <span id="seedNote"></span></p>
+<div class="grid">
+<article id="case">
+<div class="flex"><span id="caseType">Held-out prediction</span><input list="compoundList" autocomplete="off" type="search" id="search" placeholder="Find a molecule" aria-label="Find a compound by name or ID"><datalist id="compoundList"></datalist></div>
+<div class="details">
+<div><h2 id="caseTitle"></h2><p class="subtle" id="caseMeta"></p></div><img id="mol" alt="Molecular structure drawn from canonical SMILES" hidden>
+</div>
+<div class="measure"><strong id="measured"></strong><span class="subtle" id="similarity"></span></div>
+<svg id="interval" viewBox="0 0 560 154" role="img" aria-label="Predictions, nominal 90% intervals and the measured solubility"></svg>
+<div class="hscroll"><table id="pair"><thead><tr><th>Model</th><th>Prediction</th><th>|Error|</th><th>90% interval</th><th>Covered?</th></tr></thead><tbody id="caseRows"></tbody></table></div>
+<p id="verdict" aria-live="polite"></p>
+<p id="warning" hidden></p>
+<p class="subtle" id="caseNote"></p>
+<p id="structure"></p>
+</article>
+<section>
+<h2>Which model comes closer?</h2>
+<p class="subtle" id="pairNote"></p>
+<svg id="scatter" viewBox="0 0 470 352" role="img" aria-label="Paired absolute errors for each molecule. Choose a point to inspect its predictions."></svg>
+<p id="support"></p>
+<p class="subtle" id="seedDetail"></p>
+</section>
+</div>
+<section id="rankings">
+<h2>All eight models on the same test design</h2>
+<p class="subtle">Each score pools all five test folds within a seed. Scores for stochastic models average three seeds. The two baselines are deterministic.</p>
+<div class="hscroll"><table><thead><tr><th>Model</th><th>RMSE, lower is better</th><th>Mean absolute error</th><th>90% coverage</th><th>Mean width</th></tr></thead><tbody id="scores"></tbody></table></div>
+<p class="subtle" id="delta"></p>
+</section>
+<details>
+<summary>How to interpret the comparison</summary>
+<p>All values use aqueous solubility on the log₁₀(mol/L) scale. A difference of one unit corresponds to a factor of ten in concentration. Each of the 1,117 unique structures appears exactly once as a test case per design and fit seed. The explorer replays saved results from the ESOL benchmark.</p>
+<p>Both neural networks use the same ten molecular descriptors. Widening the two hidden layers increases the number of learned parameters from 897 to 9,729. For the two descriptor forests, the comparison changes only the tree depth limit. The fingerprint forest and graph network also change the molecular representation.</p>
+<p>The nearest-neighbor score is the maximum Tanimoto similarity to the training molecules using 2,048-bit Morgan fingerprints of radius two. A value near one reflects similar fingerprint bits. Different structures can have identical fingerprints.</p>
+<p>The separate calibration fold sets a constant interval width within each fit. The 90% target applies to marginal coverage under exchangeability. Chemical shifts can violate that assumption. Read observed coverage together with interval width and never infer a molecule-specific probability from these intervals.</p>
+<p>“Show disagreement” selects the molecule with the largest gap in predicted values between the two neural networks on the dissimilar-molecule test, seed 11. It illustrates an extreme case selected after training. Use the pooled results to evaluate average accuracy. The course project has no prospective or clinical validation.</p>
+</details>
+<footer>Faris Raza &nbsp; / &nbsp; Solo project in AI for drug development &nbsp; / &nbsp; ESOL (Delaney, 2004), DeepChem and MoleculeNet</footer>
+</main>
+<script type="application/json" id="data">__STUDY_DATA__</script>
+<script>
+'use strict';
+const $=id=>document.getElementById(id);
+const {molecules:mols,designs,structures}=JSON.parse($('data').textContent);
+const names={mlp_small:'Small neural net',mlp_large:'Large neural net',rf_shallow:'Shallow forest',rf_deep:'Deep forest',rf_hybrid:'Forest + fingerprints',gnn:'Graph neural net',ridge:'Ridge regression',mean:'Training mean'};
+const colors=['#007a72','#6852ba'];
+const descriptions={
+  similarity:'Each test molecule has a maximum training similarity below 0.50. This is the primary test of unfamiliar chemistry.',
+  scaffold:'Whole Murcko scaffolds stay together. All 316 acyclic molecules share a single test fold.',
+  random:'Random folds keep identical connectivity together. Closely related compounds can still occur in training and testing.'
+};
+const fmt=(v,n=3)=>v.toFixed(n).replace(/^-/,'−');
+const pct=(v)=>(100*v).toFixed(1)+'%';
+const indexList=mols.map((m,i)=>i);
+const observed=mols.map(m=>m[3]),observedMin=Math.min(...observed),observedMax=Math.max(...observed);
+let current=0, design, first, second, seed, info, fits, pair, points, imageTicket=0;
+const isFixed=m=>m==='mean'||m==='ridge';
+const compoundName=i=>mols[i][1]+' / '+mols[i][0];
+function cell(row,label,cls=''){
+  const item=row.insertCell(); item.textContent=label;
+  if(cls)item.className=cls;
+  return item;
+}
+function element(root,type,attrs,caption){
+  const item=document.createElementNS('http://www.w3.org/2000/svg',type);
+  for(const [key,value] of Object.entries(attrs))item.setAttribute(key,value);
+  if(caption!==undefined)item.textContent=caption;
+  root.append(item);return item;
+}
+function label(root,x,y,caption,fill='#4e6474',anchor='middle',size=13){
+  return element(root,'text',{x,y,fill,'text-anchor':anchor,'font-size':size},caption);
+}
+function line(root,x1,y1,x2,y2,stroke,width=1,dash='none'){
+  return element(root,'line',{x1,y1,x2,y2,stroke,'stroke-width':width,'stroke-dasharray':dash});
+}
+async function drawMolecule(i){
+  const ticket=++imageTicket,img=$('mol');
+  img.hidden=true;
+  if(!structures[i]||!window.DecompressionStream)return;
+  try{
+    const bytes=Uint8Array.from(atob(structures[i]),s=>s.charCodeAt(0));
+    const stream=new Blob([bytes]).stream().pipeThrough(new DecompressionStream('gzip'));
+    const svg=await new Response(stream).text();
+    if(ticket===imageTicket){
+      img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(svg);
+      img.alt='RDKit structure of '+mols[i][1];img.hidden=false;
+    }
+  }catch(e){if(ticket===imageTicket)img.hidden=true;}
+}
+function plotIntervals(values,truth){
+  const svg=$('interval');svg.replaceChildren();
+  const lo=Math.min(truth,...values.map(v=>v[1])),hi=Math.max(truth,...values.map(v=>v[2]));
+  const pad=Math.max(.06*(hi-lo),.10),low=lo-pad,high=hi+pad;
+  const x=v=>56+(v-low)/(high-low)*472;
+  const step=(high-low)>7?2:(high-low)>3?1:.5;
+  for(let t=Math.ceil(low/step)*step;t<=high;t+=step){
+    line(svg,x(t),29,x(t),121,'#e7edee');
+    label(svg,x(t),142,String(t).replace(/^-/,'−'));
+  }
+  line(svg,56,121,528,121,'#a4b4ba');
+  line(svg,x(truth),25,x(truth),121,'#142c3d',2,'4 3');
+  label(svg,x(truth),17,'Measured','#142c3d');
+  values.forEach(([pred,l,h],j)=>{
+    const y=51+j*45,c=colors[j];
+    label(svg,19,y+5,j===0?'A':'B',c,'middle',16).setAttribute('font-weight','bold');
+    line(svg,x(l),y,x(h),y,c,4);
+    for(const v of [l,h])line(svg,x(v),y-8,x(v),y+8,c,2);
+    element(svg,'circle',{cx:x(pred),cy:y,r:7,fill:c,stroke:'white','stroke-width':2});
+  });
+}
+function inspectCase(i,featured=false){
+  current=i;
+  const [id,title,smiles,y]=mols[i], [fold,sim]=info[i], values=pair.map(p=>p[i]);
+  $('caseTitle').textContent=title;
+  $('caseMeta').textContent=id+'  /  Test fold '+fold+'  /  '+($('seed').disabled?'Fixed fits':'Seed '+seed);
+  $('caseType').textContent=featured?'Largest prediction gap':'Held-out molecule';
+  $('measured').textContent='Measured '+fmt(y)+' log₁₀(mol/L)';
+  $('similarity').textContent='Nearest training similarity '+fmt(sim);
+  $('structure').textContent='SMILES  '+smiles;
+  $('search').value='';$('search').setCustomValidity('');drawMolecule(i);plotIntervals(values,y);
+  $('caseRows').replaceChildren();
+  const errors=values.map(([p,l,h],j)=>{
+    const tr=$('caseRows').insertRow();
+    cell(tr,names[[first,second][j]],j===0?'a':'b');
+    cell(tr,fmt(p));cell(tr,fmt(Math.abs(p-y)));
+    cell(tr,'['+fmt(l,2)+', '+fmt(h,2)+']');cell(tr,l<=y&&y<=h?'Yes':'No');
+    return Math.abs(p-y);
+  });
+  const gap=Math.abs(values[0][0]-values[1][0]);
+  const winner=errors[0]<errors[1]?first:second;
+  const difference=Math.abs(errors[0]-errors[1]);
+  $('verdict').textContent='Prediction gap '+fmt(gap)+' log units. '+(difference<.0005?'The errors are equal to three decimals.':names[winner]+' is closer by '+fmt(difference)+' log units.');
+  const warnings=[];
+  values.forEach(([p],j)=>{
+    const name=j===0?'A':'B';
+    if(p>observedMax)warnings.push(name+' exceeds the highest measured value in ESOL ('+fmt(observedMax,2)+').');
+    else if(p<observedMin)warnings.push(name+' falls below the lowest measured value in ESOL ('+fmt(observedMin,2)+').');
+  });
+  $('warning').textContent=warnings.join(' ');$('warning').hidden=!warnings.length;
+  $('caseNote').textContent=featured?'This extreme case was selected after fitting. Use the pooled scores below to judge average accuracy.':'Dots mark point estimates. Bars show nominal 90% intervals. Values use log₁₀(mol/L).';
+  const point=points[i],halo=$('active');
+  halo.setAttribute('cx',point.getAttribute('cx'));halo.setAttribute('cy',point.getAttribute('cy'));
+}
+function scatter(){
+  const svg=$('scatter');svg.replaceChildren();
+  const errors=mols.map((m,i)=>pair.map(run=>Math.abs(m[3]-run[i][0])));
+  const max=Math.max(1,Math.ceil(Math.max(...errors.flat())));
+  const x=v=>59+378*v/max,y=v=>299-264*v/max;
+  const step=Math.max(1,Math.ceil(max/5));
+  for(let t=0;t<=max;t+=step){
+    line(svg,x(t),35,x(t),299,'#e5eaec');line(svg,59,y(t),437,y(t),'#e5eaec');
+    label(svg,x(t),318,String(t));label(svg,48,y(t)+4,String(t),'#4e6474','end');
+  }
+  line(svg,59,299,437,35,'#7a8c98',1.5,'4 4');
+  label(svg,248,345,'Absolute error for A',colors[0],'middle',14);
+  label(svg,15,166,'Absolute error for B',colors[1],'middle',14).setAttribute('transform','rotate(-90 15 166)');
+  label(svg,59,20,'A closer',colors[0],'start',14);
+  label(svg,437,288,'B closer',colors[1],'end',14);
+  let a=0,b=0;
+  points=errors.map(([u,v],i)=>{
+    if(u<v)a++;if(v<u)b++;
+    const pt=element(svg,'circle',{class:'dot',cx:x(u),cy:y(v),r:3.3,fill:u===v?'#92989b':colors[u<v?0:1],opacity:.48});
+    element(pt,'title',{},mols[i][1]+' | A '+fmt(u)+' | B '+fmt(v));
+    pt.addEventListener('click',()=>inspectCase(i));
+    return pt;
+  });
+  element(svg,'circle',{id:'active',r:7.2,fill:'none',stroke:'#172c3d','stroke-width':2,'pointer-events':'none'});
+  $('support').textContent='A is closer on '+a.toLocaleString('en-US')+' molecules and B on '+b.toLocaleString('en-US')+'.'+(a+b<mols.length?' Ties account for '+(mols.length-a-b)+' others.':'');
+  $('pairNote').textContent='Select any of the 1,117 points. The diagonal marks equal absolute errors. The ring shows the selected compound.';
+  $('seedDetail').textContent=($('seed').disabled?'Both models are deterministic.':'These counts use seed '+seed+'.')+' Winning more often can still mean larger errors on average.';
+}
+
+function rank(){
+  const body=$('scores');body.replaceChildren();
+  const models=Object.keys(names).sort((a,b)=>fits[a].summary[0]-fits[b].summary[0]);
+  const max=fits[models[models.length-1]].summary[0];
+  for(const model of models){
+    const [rmse,mae,coverage,width]=fits[model].summary,row=body.insertRow();
+    row.className=model===first?'trA':model===second?'trB':'';
+    cell(row,names[model]);
+    const value=cell(row,fmt(rmse)),bar=document.createElement('span'),fill=document.createElement('i');
+    bar.className='bar';fill.style.width=(100*rmse/max)+'%';bar.append(fill);value.prepend(bar);
+    cell(row,fmt(mae));cell(row,pct(coverage));cell(row,fmt(width));
+  }
+  const delta=fits[first].summary[0]-fits[second].summary[0];
+  $('delta').textContent='RMSE for A minus RMSE for B is '+fmt(delta)+' log units. '+(Math.abs(delta)<.0005?'Both scores agree to three decimals.':(delta>0?'B':'A')+' has lower pooled error.')+' Wider intervals can raise coverage. All errors and widths use log₁₀(mol/L).';
+}
+function render(demo=false,initial=false){
+  design=$('design').value;first=$('first').value;second=$('second').value;seed=Number($('seed').value);
+  info=designs[design].context;fits=designs[design].fits;
+  pair=[first,second].map(m=>fits[m].runs[isFixed(m)?0:seed]);
+  $('seed').disabled=isFixed(first)&&isFixed(second);
+  $('description').textContent=descriptions[design];
+  $('seedNote').textContent=[first,second].some(isFixed)?'Training mean and ridge regression always use the same deterministic fit.':'';
+  scatter();rank();
+  const gap=i=>Math.abs(pair[0][i][0]-pair[1][i][0]);
+  if(demo)current=indexList.reduce((best,i)=>gap(i)>gap(best)?i:best,0);
+  if(initial)current=indexList.slice().sort((i,j)=>gap(i)-gap(j))[Math.floor(indexList.length/2)];
+  inspectCase(current,demo);
+}
+for(const id of ['first','second']){
+  for(const [key,caption] of Object.entries(names))$(id).add(new Option(caption,key));
+  $(id).value=id==='first'?'mlp_small':'mlp_large';
+  $(id).addEventListener('change',()=>{
+    if($('first').value===$('second').value)$(id==='first'?'second':'first').value=id==='first'?first:second;
+    render();
+  });
+}
+for(const id of ['design','seed'])$(id).addEventListener('change',()=>render());
+$('demo').addEventListener('click',()=>{
+  $('design').value='similarity';$('seed').value='11';
+  $('first').value='mlp_small';$('second').value='mlp_large';render(true);
+});
+const fragment=document.createDocumentFragment();
+for(const i of indexList){
+  const suggestion=document.createElement('option');suggestion.value=compoundName(i);fragment.append(suggestion);
+}
+$('compoundList').append(fragment);
+function locate(){
+  const query=$('search').value.trim().toLowerCase();
+  if(!query)return;
+  const exact=indexList.find(i=>[mols[i][0],mols[i][1],compoundName(i)].some(q=>q.trim().toLowerCase()===query));
+  if(exact!==undefined){inspectCase(exact);return;}
+  const hits=indexList.filter(i=>compoundName(i).toLowerCase().includes(query));
+  if(hits.length===1){inspectCase(hits[0]);return;}
+  $('search').setCustomValidity(hits.length?'Choose one of the matching compounds.':'No matching compound. Try a name or an ESOL ID.');
+  $('search').reportValidity();
+}
+$('search').addEventListener('input',()=>{
+  $('search').setCustomValidity('');
+  if($('search').value.includes(' / ESOL_'))locate();
+});
+$('search').addEventListener('change',locate);
+$('search').addEventListener('keydown',e=>{if(e.key==='Enter'){e.preventDefault();locate()}});
+render(false,true);
+</script></body></html>

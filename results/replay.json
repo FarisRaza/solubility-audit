@@ -1,0 +1,15 @@
+{
+  "design": "Same frozen assignments, initializations and CPU worker count. A fresh Python virtual environment ran the full pipeline from a blank output directory and downloaded ESOL again.",
+  "original_run": "2026-12-17T07:14:59.344665+00:00",
+  "clean_rerun": "2026-12-17T07:18:51.058370+00:00",
+  "byte_identical_output_sha256": {
+    "results/primary.json": "202808fa46047bb1af347ad2c3fbd35ac29654843ec2a0798622ec06e926992f",
+    "results/summary.csv": "4fed268a828bab44562f27dffa0c50c8772871ca20278523feff8f8a68209607",
+    "results/private/predictions.csv": "405a4f5459e33537afabfb0da382cfb734bacab716c75a2fbc5b8f53478a60d8",
+    "results/omit_one_component.csv": "d5f1494c5a69d5356b91ad75861459c4217fdcf52e45a339e120d22dfcb8d8e7",
+    "results/omit_one_molecule.csv": "f665d1d762fd2ca1c1a2836ae48955efd047742a0542f96c583c78a374e01e5d",
+    "docs/comparison.png": "f03463960cf96c6355e656f536efc1ff9a39d54cf9f10bb45995b43c03f73d27",
+    "demo/Solubility_Audit_Demo.html": "c0c4d5d44aa2c542e56afc265b7bd7b83bc607726cce79acc89c5924bc5d68e3"
+  },
+  "scope": "Same host. Run times and time stamps differ. No external dataset or additional training seeds."
+}

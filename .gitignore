@@ -1,0 +1,9 @@
+build/
+.venv/
+data/raw/
+results/private/
+demo/Solubility_Audit_Demo.html
+__pycache__/
+*.pyc
+*.egg-info/
+.DS_Store

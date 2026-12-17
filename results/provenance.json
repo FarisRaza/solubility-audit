@@ -1,0 +1,73 @@
+{
+  "completed_utc": "2026-12-17T07:14:59.344665+00:00",
+  "source": "https://raw.githubusercontent.com/deepchem/deepchem/108af2176a5f876c2df1df922baadb02d647c826/datasets/delaney-processed.csv",
+  "source_sha256": "8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189",
+  "assignment_hash": "ffa7b6a1906f9ba2cda35979738e8e30950f079bf15b0fa65e37ef0d332bd84d",
+  "versions": {
+    "rdkit": "2025.9.3",
+    "numpy": "2.3.5",
+    "scipy": "1.17.0",
+    "scikit-learn": "1.8.0",
+    "pandas": "2.2.3",
+    "torch": "2.8.0+cpu",
+    "joblib": "1.5.3",
+    "matplotlib": "3.10.8"
+  },
+  "python": "3.12.16",
+  "workers": 4,
+  "tasks": 315,
+  "rows": 70371,
+  "unique_structures": 1117,
+  "raw_rows": 1128,
+  "duplicate_groups": 11,
+  "conflicting_groups": 6,
+  "models": [
+    "mean",
+    "ridge",
+    "rf_shallow",
+    "rf_deep",
+    "rf_hybrid",
+    "mlp_small",
+    "mlp_large",
+    "gnn"
+  ],
+  "seeds": [
+    11,
+    22,
+    33
+  ],
+  "rotation": [
+    0,
+    2,
+    1,
+    3,
+    4
+  ],
+  "descriptor_names": [
+    "molecular_weight",
+    "logp",
+    "tpsa",
+    "hbond_donors",
+    "hbond_acceptors",
+    "rotatable_bonds",
+    "ring_count",
+    "fraction_csp3",
+    "heavy_atoms",
+    "aromatic_proportion"
+  ],
+  "widths": {
+    "mlp_small": [
+      32,
+      16
+    ],
+    "mlp_large": [
+      128,
+      64
+    ]
+  },
+  "descriptor_epochs": 350,
+  "graph_epochs": 100,
+  "architecture_selection": "fixed before scoring, no tuning",
+  "alpha": 0.1,
+  "seconds": 61.073
+}
